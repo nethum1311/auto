@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: sinhala-ai-assistant
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    disk:
+      name: botdata
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_DIR
+        value: /var/data
+      - key: BOT_NAME
+        value: Supun AI
+      - key: OWNER_NUMBER
+        sync: false
+      - key: PAIR_NUMBER
+        sync: false
+      - key: SUPUN_API_KEY
+        sync: false
